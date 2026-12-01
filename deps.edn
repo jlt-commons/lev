@@ -15,8 +15,8 @@
                         :git/tag "v2.1.1"
                         :git/sha "263f868cf19e73ccda7cda6b4d4af1d8fe504749"}
         jolt-lang/time {:git/url "https://github.com/jolt-lang/time"
-                        :git/tag "v0.0.19"
-                        :git/sha "5104b050e331ff4fadd7488c958bf121ca5c91d9"}
+                        :git/tag "v0.0.20"
+                        :git/sha "e8940a9dd19391fedc85149f74f91d6850940ada"}
         jolt-lang/ring-chez-adapter {:git/url "https://github.com/jolt-lang/ring-chez-adapter"
                                      :git/tag "v0.11.1"
                                      :git/sha "83938a69a098bc92046b3e65e74335947e93bc04"}}
