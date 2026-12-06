@@ -18,8 +18,8 @@
                         :git/tag "v0.0.20"
                         :git/sha "e8940a9dd19391fedc85149f74f91d6850940ada"}
         jolt-lang/ring-chez-adapter {:git/url "https://github.com/jolt-lang/ring-chez-adapter"
-                                     :git/tag "v0.11.1"
-                                     :git/sha "83938a69a098bc92046b3e65e74335947e93bc04"}}
+                                     :git/tag "v0.13.1"
+                                     :git/sha "6e9f97ff1ba77bf0414fb7025c848523349ca03e"}}
 
  ;; kernels: built from native/lev_kernels.c by the `kernels` task.
  ;; blas: Accelerate framework on mac, OpenBLAS elsewhere.
