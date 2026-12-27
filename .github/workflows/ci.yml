@@ -1,4 +1,4 @@
-name: test
+name: ci
 
 # Run the parity suites against golden/ on every push and PR, on both platforms
 # the binary ships for. The checkpoint comes from the Hub (cached by revision);
@@ -8,10 +8,14 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      jolt-version:
+        description: "jolt version to install (blank = v0.8.37; 'nightly' for main)"
+        required: false
+        default: ""
 
-concurrency:
-  group: test-${{ github.ref }}
-  cancel-in-progress: true
+env:
+  JOLT_VERSION: ${{ inputs.jolt-version || 'v0.8.37' }}
 
 jobs:
   test:
@@ -31,7 +35,7 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           target: ${{ matrix.target }}
-          jolt-pin: ${{ vars.JOLT_PIN }}
+          jolt-pin: ${{ env.JOLT_VERSION }}
 
       # the english suite, then each extra checkpoint on its own: three loaded
       # checkpoints are ~4.7 GB of f32 and the mac runner has 7 GB

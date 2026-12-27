@@ -18,7 +18,7 @@ inputs:
     description: convaiinnovations/laya git revision to fetch
     default: c5d78730f3493e4fe16d61507ef4b78eef7318cf
   jolt-pin:
-    description: jolt release tag to use instead of the latest one
+    description: jolt release version or tag to use instead of the latest one
     default: ''
 
 runs:
@@ -56,7 +56,11 @@ runs:
     - name: Install jolt
       shell: bash
       run: |
-        url="https://github.com/jolt-lang/jolt/releases/download/${JOLT_VERSION}/jolt-${JOLT_VERSION}-${{ inputs.target }}.tar.gz"
+        case "$JOLT_VERSION" in
+          v*) tag="$JOLT_VERSION" ;;
+          *) tag="v$JOLT_VERSION" ;;
+        esac
+        url="https://github.com/jolt-lang/jolt/releases/download/${tag}/jolt-${tag}-${{ inputs.target }}.tar.gz"
         curl -fsSL -o jolt.tar.gz "$url"
         mkdir -p "$HOME/.jolt-dist"
         tar xzf jolt.tar.gz -C "$HOME/.jolt-dist" --strip-components=1
